@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>420 Restobar | Villa Cerro Castillo, Aysén</title>
+<meta name="description" content="Restobar en Villa Cerro Castillo: hamburguesas, pizzas, coctelería de autor. Carta y reservas.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c231f">
+<link rel="icon" href="favicon-32x32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#inicio" aria-label="420 Restobar"><img src="assets/img/logo.webp" alt="420 Restobar" width="180" height="294"></a>
+  <nav id="menu"><a href="#carta" data-t="nav_menu"></a><a href="nosotros.html" data-t="nav_about"></a><a href="#novedades" data-t="nav_news"></a><a href="#resenas" data-t="nav_reviews"></a><a href="#visita" data-t="nav_visit"></a><a class="navx" data-map target="_blank" rel="noopener" data-t="nav_map"></a><a class="navx" href="https://www.instagram.com/420restobar/" target="_blank" rel="noopener">Instagram</a></nav>
+  <div class="langs" role="group" aria-label="Idioma / Language"><button data-lang="0">ES</button><button data-lang="1">EN</button><button data-lang="2">PT</button></div>
+  <button class="btn" data-book data-t="book"></button>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+ </div>
+</header>
+
+<main>
+<div class="hero" id="inicio">
+ <div class="wrap">
+  <div>
+   <h1 data-t="h1"></h1>
+   <p class="claim" data-t="claim"></p>
+   <p class="where" data-t="where"></p>
+   <p class="today"><span class="dot" id="dot"></span><span id="today"></span></p>
+   <div class="cta"><button class="btn" data-book data-t="book_table"></button><a class="btn ghost" href="#carta" data-t="see_menu"></a></div>
+  </div>
+  <img class="pill" src="assets/img/logo.webp" alt="" width="180" height="294">
+ </div>
+ <svg class="ridge" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#262f2a" d="M0 170V118l90-34 60 22 80-62 42 30 46-12 70 44 92-38 60-48 22 26 24-46 18 38 26-30 20 52 62 20 86-44 74 36 96-52 70 48 64-20 98 40V170Z"/>
+  <path fill="#b4841f" d="M0 170v-24l150-30 130 28 170-40 150 38 170-26 190 34 140-30 100 22V170Z"/>
+ </svg>
+</div>
+
+<section class="block" id="carta">
+ <div class="wrap">
+  <h2 data-t="menu_title"></h2>
+  <p class="sub" data-t="menu_sub"></p>
+  <div class="cartabar" id="cartabar">
+   <div class="tools">
+    <button class="back" id="back" type="button" data-back hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h7v7H2zm9 0h7v7h-7zM2 11h7v7H2zm9 0h7v7h-7z"/></svg><span data-t="back_short"></span></button>
+    <input class="search" id="q" type="search" autocomplete="off">
+    <div class="arrows"><button id="prev" aria-label="Anterior">&#8249;</button><button id="next" aria-label="Siguiente">&#8250;</button></div>
+   </div>
+   <div class="rail" id="rail" role="tablist"></div>
+  </div>
+  <div id="panel" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="block news" id="novedades">
+ <div class="wrap">
+  <h2 data-t="news_title"></h2>
+  <p class="sub" data-t="news_sub"></p>
+  <div class="posts" id="posts"></div>
+ </div>
+</section>
+
+<section class="block reviews" id="resenas">
+ <div class="wrap">
+  <h2 data-t="rev_title"></h2>
+  <p class="sub" data-t="rev_sub"></p>
+  <div class="rgrid" id="reviews"></div>
+ </div>
+</section>
+
+<section class="block" id="visita">
+ <div class="wrap">
+  <h2 data-t="visit_title"></h2>
+  <div class="visit">
+   <div>
+    <ul class="hours" id="hours"></ul>
+    <p class="notice" data-t="closure"></p>
+   </div>
+   <div class="info">
+    <h3 data-t="how"></h3>
+    <p data-t="where"></p>
+    <div class="cta">
+     <a class="btn" id="map" data-map target="_blank" rel="noopener" data-t="map"></a>
+     <a class="btn ghost" href="https://www.instagram.com/420restobar/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span data-t="foot"></span>
+  <button id="again" data-t="again"></button>
+ </div>
+</footer>
+
+<div class="mobar"><a class="btn ghost" href="#carta" data-t="nav_menu"></a><button class="btn" data-book data-t="book"></button></div>
+
+<dialog id="modal"></dialog>
+<dialog id="promo" class="promo"></dialog>
+
+<script src="assets/js/menu.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
