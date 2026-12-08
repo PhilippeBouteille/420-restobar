@@ -196,6 +196,7 @@ dialog .photo{aspect-ratio:16/10;background-color:var(--pine);color:var(--cream)
  .pill{display:none}
  .hinfo{justify-self:start}
  .ridge{height:120px}
+ .ridge path{stroke-width:4px}
  .visit,.form{grid-template-columns:1fr}
  .arrows{display:none}
  .wrap{width:calc(100% - 28px)}
