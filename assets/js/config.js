@@ -2,7 +2,7 @@
 const CONFIG = {
   whatsapp: '',    // número con código de país, sin "+" ni espacios
   toteatUrl: '',   // enlace público de reservas de Toteat, si existe
-  heroPhoto: '',   // URL de una foto del local
+  heroPhoto: '/assets/img/hero-cerro-castillo.webp',   // foto de fondo de la portada
   openDays: [0,3,4,5,6],  // 0 = domingo. Por confirmar.
   promo: true,     // anuncio al abrir el sitio
   google: { rating: 4.7, count: 49, date: '2026-12-08',   // ficha de Google en esa fecha

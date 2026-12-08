@@ -203,7 +203,7 @@ if ($('#carta')) {
   $('#next').onclick = () => step(1);
   $('#q').addEventListener('input', e => { query = e.target.value.trim(); renderRail(); renderPanel(); });
   $('#again').onclick = openPromo;
-  if (CONFIG.heroPhoto) $('#inicio').style.setProperty('--heroPhoto', `linear-gradient(#1c231fbb,#1c231fbb),url("${CONFIG.heroPhoto}")`);
+  if (CONFIG.heroPhoto) $('#inicio').style.setProperty('--heroPhoto', `url("${CONFIG.heroPhoto}")`);
 }
 render();
 if (CONFIG.promo && $('#carta')) {
