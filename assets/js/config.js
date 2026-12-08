@@ -8,7 +8,14 @@ const CONFIG = {
   google: { rating: 4.7, count: 49, date: '2026-12-08',   // ficha de Google en esa fecha
             url: 'https://maps.google.com/maps?cid=6206707695748250710',
             write: 'https://search.google.com/local/writereview?placeid=ChIJG_zo-A-pkr0RVvzBxcOnIlY' },
-  tripadvisorUrl: ''       // enlace de la ficha, cuando exista
+  tripadvisorUrl: '',      // enlace de la ficha, cuando exista
+  legal: {                 // datos del responsable, para las páginas legales
+    draft: true,           // muestra el aviso de borrador
+    name: '',              // razón social
+    rut: '',
+    address: '',
+    email: ''              // canal para ejercer los derechos sobre datos
+  }
 };
 const PHOTOS = {};  // 'Maitenal': 'URL'
 

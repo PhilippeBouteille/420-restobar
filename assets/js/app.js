@@ -85,6 +85,13 @@ function renderAbout(){
   $('#about').innerHTML = NOSOTROS.blocks.map(b => `<article class="story">${pic(b.photo)}<div><h2>${tx(b.title)}</h2><p>${tx(b.text) || t('text_soon')}</p></div></article>`).join('');
   $('#gallery').innerHTML = NOSOTROS.gallery.map(pic).join('');
 }
+function renderLegal(box){
+  const doc = LEGAL[box.dataset.doc], c = CONFIG.legal;
+  const date = new Date(LEGAL_DATE+'T12:00').toLocaleDateString(CODES[L], {day:'numeric', month:'long', year:'numeric'});
+  const id = `<dl>${['name','rut','address','email'].map(k => `<div><dt>${t('l_'+k)}</dt><dd>${c[k] ? esc(c[k]) : t('l_pending')}</dd></div>`).join('')}</dl>`;
+  box.innerHTML = `<h2>${tx(doc.title)}</h2><p class="sub">${t('l_version')(date)}</p>${c.draft ? `<p class="notice">${t('l_draft')}</p>` : ''}
+    ${doc.sections.map(s => `<h3>${tx(s.h)}</h3>${s.p[0] === 'ID' ? id : s.p.map(p => `<p>${tx(p)}</p>`).join('')}`).join('')}`;
+}
 function render(){
   document.documentElement.lang = CODES[L];
   $$('[data-t]').forEach(el => el.innerHTML = t(el.dataset.t));
@@ -94,6 +101,7 @@ function render(){
     renderRail(); renderPanel(); renderPosts(); renderReviews(); renderHours();
   }
   if ($('#about')) renderAbout();
+  if ($('#legal')) renderLegal($('#legal'));
   $('.burger').setAttribute('aria-label', t('menu_btn'));
 }
 
@@ -136,6 +144,7 @@ function openBooking(){
    <p class="warn" id="bwarn" hidden>${t('r_closed')}</p>
    <p class="preview" id="bprev"></p>
    <a class="btn" id="bwa" target="_blank" rel="noopener">${t('r_wa')}</a>
+   <p class="hint">${t('r_privacy')} <a href="privacidad.html">${t('f_privacy')}</a></p>
    ${CONFIG.toteatUrl ? `<a class="btn alt" href="${CONFIG.toteatUrl}" target="_blank" rel="noopener">${t('r_toteat')}</a>` : `<p class="hint">${t('r_toteat_off')}</p>`}
    ${CONFIG.whatsapp ? '' : `<p class="hint">${t('r_nonum')}</p>`}</div>`);
   $('#bform').addEventListener('input', updateBooking);

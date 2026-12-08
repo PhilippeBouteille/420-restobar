@@ -217,3 +217,22 @@ dialog .photo{aspect-ratio:16/10;background-color:var(--pine);color:var(--cream)
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin-top:26px}
 @media (max-width:700px){.story{grid-template-columns:1fr;gap:16px}.story:nth-child(even) .photo{order:0}}
 nav a[aria-current=page]{color:var(--mustard)}
+
+footer .fnote,footer .flinks{width:100%;margin:0}
+footer .flinks{display:flex;flex-wrap:wrap;gap:8px 20px}
+footer .flinks a{color:inherit}
+.legal .wrap{max-width:70ch}
+.legal h3{margin:30px 0 8px;font:400 1.6rem/1.1 var(--cond);letter-spacing:.02em}
+.legal p{margin:0 0 10px}
+.legal dl{margin:0}
+.legal dl div{display:flex;flex-wrap:wrap;gap:4px 10px}
+.legal dt{font-weight:700}
+.legal dd{margin:0}
+.cookie{position:fixed;left:16px;bottom:16px;z-index:14;width:min(400px,100% - 32px);padding:16px 18px;border-radius:16px;background:var(--cream);color:var(--ink);box-shadow:0 12px 34px #0008;font-size:.92rem;line-height:1.45}
+.cookie p{margin:0 0 12px}
+.cookie .cta{display:flex;align-items:center;gap:18px;margin:0}
+.cookie .btn{font-size:1.05rem;padding:.45rem 1rem .35rem}
+.cookie a{color:inherit;text-decoration:underline}
+.menu-open .cookie{display:none}
+@media (max-width:900px){.cookie{left:10px;right:10px;width:auto;bottom:calc(80px + env(safe-area-inset-bottom));padding:12px 14px}}
+body:has(.cookie) footer{padding-bottom:250px}
