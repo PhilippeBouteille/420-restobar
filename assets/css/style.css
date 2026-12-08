@@ -34,15 +34,18 @@ nav a{text-decoration:none}nav a:hover{color:var(--mustard)}
 
 .hero{position:relative;overflow:hidden;min-height:min(78vh,680px);display:flex;align-items:center;background:var(--pine)}
 .hero::before{content:"";position:absolute;inset:0;background:var(--heroPhoto,none) 66% 50%/cover no-repeat;filter:grayscale(1);opacity:.15}
-.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.4fr .6fr;gap:30px;align-items:center;padding:56px 0 190px}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.4fr 1fr;gap:12px 30px;align-items:start;padding:34px 0 175px}
+.hero h1{grid-column:1/-1}
+.hinfo{justify-self:end}
 .hero h1{font:700 clamp(3.1rem,9vw,7.2rem)/.92 var(--block);color:var(--ochre);transform:rotate(-4deg);transform-origin:left bottom;text-transform:uppercase}
 .hero h1 span{display:block}
-.hero .claim{font:400 clamp(1.8rem,4vw,2.9rem)/1.1 var(--brush);color:var(--cream);margin-top:18px}
+.hero h1 span+span{margin-top:.16em}
+.hero .claim{font:400 clamp(1.8rem,4vw,2.9rem)/1.1 var(--brush);color:var(--cream)}
 .hero .where{margin-top:10px;max-width:34em}
 .today{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-weight:700}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--rust)}.dot.on{background:#6cc070}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.pill{position:absolute;z-index:2;bottom:24px;left:calc(50% - 75px);width:150px;height:auto;filter:drop-shadow(0 18px 30px #0008)}
+.pill{display:block;width:150px;height:auto;margin:6px 0 -90px -10px;filter:drop-shadow(0 18px 30px #0008)}
 .ridge{position:absolute;left:0;right:0;bottom:0;width:100%;height:170px;z-index:1}
 
 section.block{padding:72px 0}
@@ -191,6 +194,7 @@ dialog .photo{aspect-ratio:16/10;background-color:var(--pine);color:var(--cream)
  .hours li>:last-child{text-align:right}
  .hero .wrap{grid-template-columns:1fr;padding:36px 0 150px}
  .pill{display:none}
+ .hinfo{justify-self:start}
  .ridge{height:120px}
  .visit,.form{grid-template-columns:1fr}
  .arrows{display:none}
