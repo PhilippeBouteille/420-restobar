@@ -114,8 +114,7 @@ function openModal(html){
 function openDish(key){
   const [ci,gi,k] = key.split('.').map(Number), c = MENU[ci], g = c.groups[gi], i = g.items[k];
   openModal(`${photo(i, c.icon, true)}<div class="mbody"><h3>${esc(tx(i.n))}</h3>${priceHTML(i, g.cols || c.cols)}
-   ${i.d ? `<p>${tx(i.d)}</p>` : ''}${i.x ? `<p><b>${tx(i.x)}</b></p>` : ''}${c.id === 'hamburguesas' || c.id === 'pizzas' ? `<p class="hint">${tx(c.note)}</p>` : ''}
-   <button class="btn" data-book>${t('book_table')}</button></div>`);
+   ${i.d ? `<p>${tx(i.d)}</p>` : ''}${i.x ? `<p><b>${tx(i.x)}</b></p>` : ''}${c.id === 'hamburguesas' || c.id === 'pizzas' ? `<p class="hint">${tx(c.note)}</p>` : ''}</div>`);
 }
 function openPost(n){
   const p = POSTS[n];
