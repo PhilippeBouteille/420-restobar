@@ -27,9 +27,15 @@ header{position:sticky;top:0;z-index:20;background:var(--pine);border-bottom:6px
 .brand img{width:44px;height:auto;margin-top:5px;filter:drop-shadow(0 4px 8px #0007)}
 nav{display:flex;gap:22px;margin-left:12px;font:400 1.25rem var(--cond);letter-spacing:.06em}
 nav a{text-decoration:none}nav a:hover{color:var(--mustard)}
-.langs{margin-left:auto;display:flex;gap:2px}
-.langs button{font-weight:700;font-size:.85rem;padding:4px 8px;border-radius:6px;opacity:.65}
-.langs button[aria-pressed=true]{opacity:1;background:var(--cream);color:var(--ink)}
+.langs{margin-left:auto;position:relative}
+.langbtn{display:flex;align-items:center;gap:7px;height:40px;padding:0 10px;border:2px solid #f3f1ed40;border-radius:99px;font-weight:700;font-size:.85rem}
+.langbtn:hover,.langbtn[aria-expanded=true]{border-color:var(--cream)}
+.langbtn svg{width:11px;height:8px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .15s}
+.langbtn[aria-expanded=true] svg{transform:rotate(180deg)}
+.langlist{position:absolute;right:0;top:calc(100% + 10px);z-index:30;min-width:160px;margin:0;padding:6px;list-style:none;border-radius:14px;background:var(--cream);color:var(--ink);box-shadow:0 14px 34px #0008}
+.langlist button{display:block;width:100%;min-height:40px;padding:6px 14px;border-radius:9px;text-align:left;font-weight:600}
+.langlist button:hover{background:#1f1f1714}
+.langlist button[aria-pressed=true]{background:var(--pine);color:var(--cream)}
 .bar .btn{font-size:1.1rem;padding:.55rem 1.1rem .45rem}
 
 .hero{position:relative;overflow:hidden;min-height:min(78vh,680px);display:flex;align-items:center;background:var(--pine)}
@@ -178,7 +184,6 @@ dialog .photo{aspect-ratio:16/10;background-color:var(--pine);color:var(--cream)
 @media (max-width:900px){
  .bar>.btn{display:none}
  .bar{gap:10px}
- .langs button{min-width:38px;height:40px}
  .burger{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;width:48px;height:48px;margin-right:-8px}
  .burger i{display:block;width:26px;height:3px;border-radius:3px;background:var(--cream);transition:transform .2s,opacity .2s}
  .burger[aria-expanded=true] i:nth-child(1){transform:translateY(9px) rotate(45deg)}
@@ -236,3 +241,8 @@ footer .flinks a{color:inherit}
 .menu-open .cookie{display:none}
 @media (max-width:900px){.cookie{left:10px;right:10px;width:auto;bottom:calc(80px + env(safe-area-inset-bottom));padding:12px 14px}}
 body:has(.cookie) footer{padding-bottom:250px}
+/* Nombres largos en pantallas angostas */
+.grid.compact .drow{flex-wrap:wrap}
+.grid.compact .dname{overflow-wrap:anywhere}
+h2,h3{hyphens:auto;overflow-wrap:break-word}
+@media (max-width:420px){:root:lang(de) h2,:root:lang(fr) h2{font-size:1.8rem}}

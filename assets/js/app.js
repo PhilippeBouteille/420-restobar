@@ -1,10 +1,11 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const CODES = ['es','en','pt'];
+const CODES = ['es','en','pt','fr','de'];
+const LANGS = ['Español','English','Português','Français','Deutsch'];
 let L = 0, cat = null, group = -1, query = '';
 try { const s = CODES.indexOf(localStorage.getItem('r420_lang')); if (s >= 0) L = s;
       else if (!/bot|crawl|spider|lighthouse|facebookexternalhit|whatsapp/i.test(navigator.userAgent)) { const n = CODES.indexOf((navigator.language||'es').slice(0,2)); if (n >= 0) L = n; } } catch(e){}
 const t = k => T[CODES[L]][k];
-const tx = v => Array.isArray(v) ? v[L] : (v || '');
+const tx = v => Array.isArray(v) ? (v[L] || v[1] || v[0]) : (v || '');   // sin traducción: inglés, luego español
 const clp = n => '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ico = n => `<span class="ico" style="--i:var(--i-${n})" aria-hidden="true"></span>`;
@@ -45,7 +46,7 @@ function renderPanel(){
   if (query) {
     const q = norm(query); let html = '';
     MENU.forEach((c,ci) => c.groups.forEach((g,gi) => {
-      const hits = g.items.map((i,k) => [i,k]).filter(([i]) => norm([i.n, i.d, g.name].flat().filter(Boolean).join(' ')).includes(q));
+      const hits = g.items.map((i,k) => [i,k]).filter(([i]) => norm([esName(i), tx(i.n), tx(i.d), tx(g.name)].join(' ')).includes(q));
       if (hits.length) html += `<h4 class="gname">${tx(c.name)}${g.name ? ' / ' + tx(g.name) : ''}</h4>` + gridHTML(c, ci, g, gi, hits);
     }));
     box.innerHTML = `<div class="panel pine"><div class="phead"><h3 class="block-face">${t('results')}</h3></div>${html || `<p class="empty">${t('noresult')}</p>`}</div>`;
@@ -96,6 +97,8 @@ function render(){
   document.documentElement.lang = CODES[L];
   $$('[data-t]').forEach(el => el.innerHTML = t(el.dataset.t));
   $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.lang === L));
+  $('.langcur').textContent = CODES[L].toUpperCase();
+  $('.langbtn').setAttribute('aria-label', `Idioma / Language: ${LANGS[L]}`);
   if ($('#carta')) {
     $('#q').setAttribute('aria-label', t('search'));
     renderRail(); renderPanel(); renderPosts(); renderReviews(); renderHours();
@@ -167,11 +170,22 @@ function setMenu(open){
   $('.burger').setAttribute('aria-expanded', open);
   document.documentElement.classList.toggle('menu-open', open);
 }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+function setLangs(open){
+  $('.langlist').hidden = !open;
+  $('.langbtn').setAttribute('aria-expanded', open);
+}
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  setMenu(false);
+  if (!$('.langlist').hidden) { setLangs(false); $('.langbtn').focus(); }
+});
+document.addEventListener('focusin', e => { if (!e.target.closest('.langs')) setLangs(false); });
 matchMedia('(min-width:901px)').addEventListener('change', () => setMenu(false));
 
 document.addEventListener('click', e => {
   const el = s => e.target.closest(s); let x;
+  if (el('.langbtn')) { setMenu(false); return setLangs($('.langlist').hidden); }
+  if (!el('.langlist')) setLangs(false);
   if (el('.burger')) return setMenu(!$('#menu').classList.contains('open'));
   if (el('#menu a, .brand, [data-book]')) setMenu(false);
   if (e.target.tagName === 'DIALOG') {
@@ -181,7 +195,7 @@ document.addEventListener('click', e => {
   }
   if (el('[data-close]')) return el('dialog').close();
   if (el('[data-book]')) return openBooking();
-  if (x = el('[data-lang]')) { L = +x.dataset.lang; try { localStorage.setItem('r420_lang', CODES[L]); } catch(e){} return render(); }
+  if (x = el('[data-lang]')) { L = +x.dataset.lang; try { localStorage.setItem('r420_lang', CODES[L]); } catch(e){} render(); setLangs(false); return $('.langbtn').focus(); }
   if (el('[data-back]')) {
     cat = null; group = -1; renderRail(); renderPanel(); $('#rail').scrollLeft = 0;
     return $('#carta').scrollIntoView({behavior:'smooth'});

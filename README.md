@@ -12,6 +12,6 @@ Sitio de 420 Restobar, Villa Cerro Castillo. HTML, CSS y JavaScript sin compilac
 | `assets/js/config.js` | WhatsApp, días de apertura, reseñas, fotos de platos, novedades |
 | `assets/js/menu.js` | Carta y precios |
 | `assets/js/nosotros.js` | Textos y fotos de Nosotros |
-| `assets/js/i18n.js` | Textos en español, inglés y portugués |
+| `assets/js/i18n.js` | Textos en español, inglés, portugués, francés y alemán |
 
 Las páginas llevan `noindex` mientras el contenido no esté validado.
