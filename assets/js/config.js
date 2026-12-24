@@ -32,7 +32,7 @@ const LOCAL = [
  {photo:'assets/img/fotos/mural.webp', t:['El mural','The mural','O mural','La fresque','Das Wandbild'],
   d:['Escalada, bicicleta y cerro pintados de punta a punta del salón.','Climbing, cycling and mountains painted across the whole room.','Escalada, bicicleta e montanha pintadas de ponta a ponta do salão.','Escalade, vélo et montagne peints d’un bout à l’autre de la salle.','Klettern, Radfahren und Berge quer durch den ganzen Raum gemalt.']},
  {photo:'assets/img/fotos/salon.webp', t:['El salón','The room','O salão','La salle','Der Gastraum'],
-  d:['Madera, barra y estufa: un lugar calentito para después del cerro.','Wood, bar and stove: a warm place after the mountain.','Madeira, balcão e lareira: um lugar quentinho depois da montanha.','Du bois, un bar et un poêle : au chaud après la montagne.','Holz, Theke und Ofen: ein warmer Ort nach der Tour.']}
+  d:['Un lugar con onda para antes y después del cerro.','A cool spot for before and after the mountain.','Um lugar cheio de estilo para antes e depois da montanha.','Un lieu plein d’ambiance, avant et après la montagne.','Ein Ort mit Flair für vor und nach der Tour.']}
 ];
 /* Amigos del 420: agregar o quitar líneas */
 const FRIENDS = [

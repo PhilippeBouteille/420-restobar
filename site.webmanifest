@@ -3,8 +3,8 @@
  "short_name": "420",
  "start_url": "/",
  "display": "browser",
- "background_color": "#1c231f",
- "theme_color": "#1c231f",
+ "background_color": "#212834",
+ "theme_color": "#212834",
  "icons": [
   {
    "src": "/icon-192.png",
