@@ -10,7 +10,7 @@ const CONFIG = {
             write: 'https://search.google.com/local/writereview?placeid=ChIJG_zo-A-pkr0RVvzBxcOnIlY' },
   tripadvisorUrl: '',      // enlace de la ficha, cuando exista
   legal: {                 // datos del responsable, para las páginas legales
-    draft: true,           // muestra el aviso de borrador
+    draft: false,           // muestra el aviso de borrador
     name: '',              // razón social
     rut: '',
     address: '',

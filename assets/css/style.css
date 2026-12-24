@@ -304,3 +304,4 @@ nav button.navx{cursor:pointer;background:none;border:0;text-align:left}
 .petrow p{margin:0;font:400 1.8rem/1.2 var(--cond);letter-spacing:.03em}
 @media (min-width:901px){.petrow{grid-template-columns:150px 1fr 150px;gap:40px}.petrow>div{grid-column:auto;grid-row:auto}.petrow img{width:150px;height:150px}}
 @media (min-width:901px){.petrow p{font-size:2.3rem}}
+.rgrid>.rcard:only-child{grid-column:1/-1;width:100%;max-width:560px;justify-self:center}

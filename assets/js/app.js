@@ -71,9 +71,7 @@ function renderReviews(){
   const date = new Date(g.date+'T12:00').toLocaleDateString(CODES[L], {day:'numeric', month:'long', year:'numeric'});
   $('#reviews').innerHTML = `<article class="rcard"><h3>Google</h3>
      <div class="score"><b>${num}</b><span class="stars" role="img" aria-label="${num} / 5"><i style="width:${g.rating * 20}%"></i></span></div>
-     <p>${t('rev_count')(g.count, date)}</p><div class="cta">${link(g.url,'rev_read')}${link(g.write,'rev_write',true)}</div></article>
-   <article class="rcard"><h3>Tripadvisor</h3>${CONFIG.tripadvisorUrl
-     ? `<div class="cta">${link(CONFIG.tripadvisorUrl,'rev_read')}</div>` : `<p>${t('rev_soon')}</p>`}</article>`;
+     <p>${t('rev_count')(g.count, date)}</p><div class="cta">${link(g.url,'rev_read')}${link(g.write,'rev_write',true)}</div></article>`;
 }
 function renderHours(){
   const now = new Date().getDay();
@@ -180,8 +178,7 @@ function openBooking(){
    <p class="preview" id="bprev"></p>
    <a class="btn" id="bwa" target="_blank" rel="noopener">${t('r_wa')}</a>
    <p class="hint">${t('r_privacy')} <a href="privacidad.html">${t('f_privacy')}</a></p>
-   ${CONFIG.toteatUrl ? `<a class="btn alt" href="${CONFIG.toteatUrl}" target="_blank" rel="noopener">${t('r_toteat')}</a>` : `<p class="hint">${t('r_toteat_off')}</p>`}
-   ${CONFIG.whatsapp ? '' : `<p class="hint">${t('r_nonum')}</p>`}</div>`);
+   ${CONFIG.toteatUrl ? `<a class="btn alt" href="${CONFIG.toteatUrl}" target="_blank" rel="noopener">${t('r_toteat')}</a>` : ''}</div>`);
   $('#bform').addEventListener('input', updateBooking);
   $('#bform').addEventListener('submit', e => e.preventDefault());
   updateBooking();
