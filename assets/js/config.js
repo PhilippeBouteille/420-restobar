@@ -3,7 +3,7 @@ const CONFIG = {
   whatsapp: '',    // número con código de país, sin "+" ni espacios
   toteatUrl: '',   // enlace público de reservas de Toteat, si existe
   heroPhoto: '/assets/img/hero-cerro-castillo.webp',   // foto de fondo de la portada
-  openDays: [0,3,4,5,6],  // 0 = domingo. Por confirmar.
+  openDays: [0,1,2,3,4,5,6],  // 0 = domingo. Abierto todos los días.
   promo: true,     // anuncio al abrir el sitio
   google: { rating: 4.7, count: 49, date: '2026-12-08',   // ficha de Google en esa fecha
             url: 'https://maps.google.com/maps?cid=6206707695748250710',
@@ -22,7 +22,7 @@ CONFIG.email = '';
 CONFIG.phone = '';
 CONFIG.instagram = 'https://www.instagram.com/420restobar/';
 // Horarios por día (0 = domingo), por confirmar: {1:'18:00 - 23:00'}
-CONFIG.hoursLocal = {};
+CONFIG.hoursLocal = Object.fromEntries(CONFIG.openDays.map(d => [d, '09:00 – 00:00']));  // 9 a medianoche, todos los días
 CONFIG.hoursKitchen = {};
 
 /* El local: tres fotos (URL por completar) */

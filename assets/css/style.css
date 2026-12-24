@@ -284,4 +284,9 @@ nav button.navx{cursor:pointer;background:none;border:0;text-align:left}
 .hero .btn{text-shadow:none}
 .hero .btn.ghost{background:#1c231fa6}
 .petbadge{display:block;width:170px;height:170px;margin:36px auto 0}
-@media (min-width:901px){.contact .wrap{position:relative}.contact .petbadge{position:absolute;right:24px;top:50%;margin:-85px 0 0}}
+#horarios .hours.two,#horarios .notice{max-width:720px;margin-left:auto;margin-right:auto}
+.duo{display:grid;grid-template-columns:1fr;gap:56px}
+.duo>div{scroll-margin-top:96px;min-width:0}
+.duo .cta{justify-content:flex-start}
+@media (min-width:901px){.duo{grid-template-columns:1.3fr 1fr}}
+@media (max-width:480px){.hours.two li{grid-template-columns:.9fr 1.15fr 1.15fr;gap:8px;padding:9px 6px;font-size:.93rem}}
