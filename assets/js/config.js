@@ -17,7 +17,34 @@ const CONFIG = {
     email: ''              // canal para ejercer los derechos sobre datos
   }
 };
-const PHOTOS = {};  // 'Maitenal': 'URL'
+// Contacto (por completar)
+CONFIG.email = '';
+CONFIG.phone = '';
+CONFIG.instagram = 'https://www.instagram.com/420restobar/';
+// Horarios por día (0 = domingo), por confirmar: {1:'18:00 - 23:00'}
+CONFIG.hoursLocal = {};
+CONFIG.hoursKitchen = {};
+
+/* El local: tres fotos (URL por completar) */
+const LOCAL = [
+ {photo:'assets/img/fotos/vista-ventana.webp', t:['La vista','The view','A vista','La vue','Die Aussicht'],
+  d:['El cerro Castillo y el valle del río Ibáñez desde tu mesa.','Cerro Castillo and the Ibáñez river valley from your table.','O Cerro Castillo e o vale do rio Ibáñez direto da sua mesa.','Le Cerro Castillo et la vallée du río Ibáñez depuis votre table.','Der Cerro Castillo und das Tal des Río Ibáñez von deinem Tisch aus.']},
+ {photo:'assets/img/fotos/mural.webp', t:['El mural','The mural','O mural','La fresque','Das Wandbild'],
+  d:['Escalada, bicicleta y cerro pintados de punta a punta del salón.','Climbing, cycling and mountains painted across the whole room.','Escalada, bicicleta e montanha pintadas de ponta a ponta do salão.','Escalade, vélo et montagne peints d’un bout à l’autre de la salle.','Klettern, Radfahren und Berge quer durch den ganzen Raum gemalt.']},
+ {photo:'assets/img/fotos/salon.webp', t:['El salón','The room','O salão','La salle','Der Gastraum'],
+  d:['Madera, barra y estufa: un lugar calentito para después del cerro.','Wood, bar and stove: a warm place after the mountain.','Madeira, balcão e lareira: um lugar quentinho depois da montanha.','Du bois, un bar et un poêle : au chaud après la montagne.','Holz, Theke und Ofen: ein warmer Ort nach der Tour.']}
+];
+/* Amigos del 420: agregar o quitar líneas */
+const FRIENDS = [
+ {photo:'', name:['Nombre del club','Club name','Nome do clube','Nom du club','Name des Clubs'], text:['Una frase corta sobre el grupo.','A short line about the group.','Uma frase curta sobre o grupo.','Une phrase courte sur le groupe.','Ein kurzer Satz über die Gruppe.']},
+ {photo:'', name:['Agrupación','Association','Associação','Association','Verein'], text:['Descuento para sus integrantes.','Discount for members.','Desconto para os integrantes.','Remise pour les membres.','Rabatt für Mitglieder.']},
+ {photo:'', name:['Deportista local','Local athlete','Atleta local','Sportif local','Lokaler Sportler'], text:['A quién apoyamos y en qué.','Who we support and in what.','Quem apoiamos e em quê.','Qui nous soutenons et pour quoi.','Wen wir unterstützen und wobei.']}
+];
+CONFIG.heroPhoto = '/assets/img/fotos/vista-valle.webp';
+const PHOTOS = {
+ 'Margarita|15200':'assets/img/fotos/pizza-margarita.webp',
+ 'Champiñón|5500':'assets/img/fotos/papas-champinon.webp'
+};  // 'Maitenal': 'URL'
 
 /* Novedades y anuncio de apertura (ejemplos) */
 const POSTS = [
@@ -28,7 +55,7 @@ const POSTS = [
  {icon:'citrus',date:'2026-11-28',t:['Horario de verano','Summer hours','Horário de verão','Horaires d’été','Sommeröffnungszeiten'],
   b:['Texto de ejemplo para avisar un cambio de horario durante la temporada alta.','Sample text for a change of hours during high season.','Texto de exemplo para avisar uma mudança de horário na alta temporada.','Texte d’exemple pour annoncer un changement d’horaire en haute saison.','Beispieltext für geänderte Öffnungszeiten in der Hochsaison.']}
 ];
-const PROMO = {icon:'citrus',t:['Noche de coctelería de autor','Signature cocktail night','Noite de coquetéis autorais','Soirée cocktails signature','Signature-Cocktail-Abend'],
+const PROMO = {icon:'pint',t:['Noche de cerveza Sendas','Sendas beer night','Noite de cerveja Sendas','Soirée bière Sendas','Sendas-Bierabend'],
  b:['Anuncio de ejemplo. Aquí va el evento o la promoción del momento.','Sample announcement. The current event or offer goes here.','Anúncio de exemplo. Aqui entra o evento ou a promoção do momento.','Annonce d’exemple. L’événement ou l’offre du moment vient ici.','Beispielanzeige. Hier steht die aktuelle Veranstaltung oder Aktion.']};
 
 /* ---------- Lógica ---------- */

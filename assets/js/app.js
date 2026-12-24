@@ -11,7 +11,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const ico = n => `<span class="ico" style="--i:var(--i-${n})" aria-hidden="true"></span>`;
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const esName = i => Array.isArray(i.n) ? i.n[0] : i.n;
-const photo = (i, icon, label) => `<div class="photo">${PHOTOS[esName(i)] ? `<img src="${PHOTOS[esName(i)]}" alt="${esc(tx(i.n))}">` : ico(icon) + (label ? `<em>${t('photo')}</em>` : '')}</div>`;
+const dishPhoto = i => PHOTOS[esName(i) + '|' + i.p[0]] || PHOTOS[esName(i)];
+const photo = (i, icon, label) => `<div class="photo">${dishPhoto(i) ? `<img src="${dishPhoto(i)}" alt="${esc(tx(i.n))}">` : ico(icon) + (label ? `<em>${t('photo')}</em>` : '')}</div>`;
 const count = c => c.groups.reduce((a,g) => a + g.items.length, 0);
 
 function priceHTML(item, cols){
@@ -76,10 +77,42 @@ function renderReviews(){
 }
 function renderHours(){
   const now = new Date().getDay();
-  $('#hours').innerHTML = [1,2,3,4,5,6,0].map(d => `<li class="${d === now ? 'now' : ''}"><span>${t('days')[d]}</span><span>${CONFIG.openDays.includes(d) ? t('open') : t('closed')}</span></li>`).join('');
+  const h = (map, d) => CONFIG.openDays.includes(d) ? (map[d] || t('tbc')) : t('closed');
+  $('#hours').innerHTML = `<li class="head"><span></span><span>${t('h_local')}</span><span>${t('h_kitchen')}</span></li>`
+    + [1,2,3,4,5,6,0].map(d => `<li class="${d === now ? 'now' : ''}"><span>${t('days')[d]}</span><span>${h(CONFIG.hoursLocal, d)}</span><span>${h(CONFIG.hoursKitchen, d)}</span></li>`).join('');
   const on = CONFIG.openDays.includes(now);
   $('#today').textContent = t(on ? 'today_open' : 'today_closed');
   $('#dot').classList.toggle('on', on);
+}
+const piece = (url, name) => `<div class="torn">${url ? `<img src="${url}" alt="${esc(name)}">` : ico('citrus') + `<em>${t('photo')}</em>`}</div>`;
+function renderHome(){
+  $('#trio').innerHTML = LOCAL.map(x => `<figure>${piece(x.photo, tx(x.t))}<figcaption><h3>${tx(x.t)}</h3><p>${tx(x.d)}</p></figcaption></figure>`).join('');
+  $('#friends').innerHTML = FRIENDS.map(x => `<figure>${piece(x.photo, tx(x.name))}<figcaption><h3>${tx(x.name)}</h3><p>${tx(x.text)}</p></figcaption></figure>`).join('');
+  const row = (k, v) => `<div><b>${t(k)}</b>${v}</div>`;
+  $('#contactbox').innerHTML = row('email', CONFIG.email ? `<a href="mailto:${CONFIG.email}">${esc(CONFIG.email)}</a>` : t('tbc'))
+    + row('phone', CONFIG.phone ? `<a href="tel:${CONFIG.phone}">${esc(CONFIG.phone)}</a>` : t('tbc'))
+    + `<div><b>Instagram</b><a href="${CONFIG.instagram}" target="_blank" rel="noopener">@420restobar</a></div>`;
+}
+function openEvent(){
+  const m = $('#modal');
+  openModal(`<div class="mbody" style="padding-top:34px"><h3>${t('ev_title')}</h3><p class="preview"><b>${t('ev_note')}</b></p>
+   <form class="form" id="eform">
+    <label>${t('ev_date')}<input type="date" name="d" required></label>
+    <label>${t('ev_people')}<input type="number" name="p" min="1" value="10"></label>
+    <label class="full">${t('ev_type')}<input name="k"></label>
+    <label class="full">${t('ev_desc')}<textarea name="c" rows="4"></textarea></label>
+    <label class="full">${t('r_name')}<input name="n" autocomplete="name"></label>
+   </form>
+   <a class="btn" id="ewa" target="_blank" rel="noopener">${t('r_wa')}</a>
+   <p class="hint">${t('r_privacy')} <a href="privacidad.html">${t('f_privacy')}</a></p></div>`);
+  const up = () => {
+    const v = Object.fromEntries(new FormData($('#eform')));
+    const msg = [t('ev_msg'), `${t('ev_date')}: ${v.d}`, `${t('ev_people')}: ${v.p}`, `${t('ev_type')}: ${v.k}`, v.c, `${t('r_name')}: ${v.n}`, t('ev_note')].join('\n');
+    $('#ewa').href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+  };
+  $('#eform').addEventListener('input', up);
+  $('#eform').addEventListener('submit', e => e.preventDefault());
+  up();
 }
 function renderAbout(){
   const pic = url => `<div class="photo">${url ? `<img src="${url}" alt="">` : ico('citrus') + `<em>${t('photo')}</em>`}</div>`;
@@ -101,7 +134,7 @@ function render(){
   $('.langbtn').setAttribute('aria-label', `Idioma / Language: ${LANGS[L]}`);
   if ($('#carta')) {
     $('#q').setAttribute('aria-label', t('search'));
-    renderRail(); renderPanel(); renderPosts(); renderReviews(); renderHours();
+    renderHome(); renderRail(); renderPanel(); renderPosts(); renderReviews(); renderHours();
   }
   if ($('#about')) renderAbout();
   if ($('#legal')) renderLegal($('#legal'));
@@ -194,6 +227,7 @@ document.addEventListener('click', e => {
     return;
   }
   if (el('[data-close]')) return el('dialog').close();
+  if (el('[data-event]')) { setMenu(false); return openEvent(); }
   if (el('[data-book]')) return openBooking();
   if (x = el('[data-lang]')) { L = +x.dataset.lang; try { localStorage.setItem('r420_lang', CODES[L]); } catch(e){} render(); setLangs(false); return $('.langbtn').focus(); }
   if (el('[data-back]')) {

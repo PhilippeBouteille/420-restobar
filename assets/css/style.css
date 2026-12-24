@@ -246,3 +246,42 @@ body:has(.cookie) footer{padding-bottom:250px}
 .grid.compact .dname{overflow-wrap:anywhere}
 h2,h3{hyphens:auto;overflow-wrap:break-word}
 @media (max-width:420px){:root:lang(de) h2,:root:lang(fr) h2{font-size:1.8rem}}
+
+/* ---------- Observaciones del restaurante (dic. 2026) ---------- */
+.hero h1{font:700 clamp(2.4rem,4.6vw,3.7rem)/1.15 var(--block);letter-spacing:0;transform:none;text-transform:uppercase}
+.hero h1 span+span{margin-top:0}
+.pill{height:170px;margin-top:0}
+.evbtn{white-space:nowrap}
+.bar .evbtn{color:var(--cream)}
+.igico{display:flex;flex:none;width:36px;height:36px;align-items:center;justify-content:center}
+.igico svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8}
+.igico:hover{color:var(--mustard)}
+nav button.navx{display:none}
+.local{text-align:center}
+.kicker{font:400 clamp(1.4rem,3vw,2rem)/1.2 var(--brush);color:var(--accent);transform:rotate(-3deg);margin-bottom:6px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:36px;text-align:center}
+.torn{aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--pine);color:var(--cream);clip-path:polygon(0 3%,8% 0,19% 2%,31% 0,44% 3%,58% 1%,70% 3%,83% 0,93% 2%,100% 0,98% 18%,100% 37%,98% 55%,100% 74%,98% 90%,100% 100%,86% 98%,72% 100%,60% 97%,45% 99%,30% 97%,17% 100%,6% 98%,0 100%,2% 80%,0 62%,2% 44%,0 24%)}
+.torn img{width:100%;height:100%;object-fit:cover}
+.torn .ico{width:60px;height:60px}
+.trio h3{font:400 2rem/1.1 var(--brush);margin:18px 0 6px}
+.local,.friends{background:var(--bg);color:var(--fg)}
+.hours.two{margin-top:28px;max-width:720px}
+.hours.two li{display:grid;grid-template-columns:1.2fr 1fr 1fr}
+.hours.two li.head{font:400 1.3rem var(--cond);letter-spacing:.06em;color:var(--mustard)}
+.hours.two li>:last-child{text-align:left}
+.cgrid{display:flex;flex-wrap:wrap;gap:20px 60px;margin-top:24px}
+.cgrid b{display:block;font:400 1.3rem var(--cond);letter-spacing:.06em;color:var(--mustard)}
+.cgrid a{color:inherit}
+.form textarea{width:100%;border:2px solid #1f1f1733;border-radius:10px;padding:.5rem .7rem;background:#fff;color:var(--ink);font:inherit}
+nav button.navx{cursor:pointer;background:none;border:0;text-align:left}
+@media (min-width:901px) and (max-width:1180px){nav{gap:13px;font-size:1.05rem;margin-left:0;white-space:nowrap}.bar{gap:9px}.bar .btn{font-size:.95rem;padding:.5rem .7rem .4rem}.bar .evbtn{display:none}nav button.navx{display:block;font:inherit;color:var(--mustard);padding:0}}
+@media (max-width:900px){.igico{margin-left:0}.trio{grid-template-columns:1fr;gap:26px}nav button.navx{display:block;flex:0 0 auto;padding:18px 0;font:400 1.3rem var(--cond);color:var(--mustard)}.pill{display:none}}
+.hero::before{background-position:50% 40%;filter:none;opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1c231fbf 0,#1c231f59 45%,#1c231f0d 100%)}
+.hero>:not(.ridge){position:relative;z-index:1}
+@media (max-width:900px){.hero::after{background:#1c231f59}}
+.hero .wrap{text-shadow:0 1px 8px #000a}
+.hero .btn{text-shadow:none}
+.hero .btn.ghost{background:#1c231fa6}
+.petbadge{display:block;width:170px;height:170px;margin:36px auto 0}
+@media (min-width:901px){.contact .wrap{position:relative}.contact .petbadge{position:absolute;right:24px;top:50%;margin:-85px 0 0}}

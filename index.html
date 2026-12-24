@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>420 Restobar | Villa Cerro Castillo, Aysén</title>
-<meta name="description" content="Restobar en Villa Cerro Castillo: hamburguesas, pizzas, coctelería de autor. Carta y reservas.">
+<meta name="description" content="Restobar en Villa Cerro Castillo: hamburguesas, pizzas, coctelería. Carta y reservas.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1c231f">
 <link rel="icon" href="favicon-32x32.png" sizes="32x32">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="420 Restobar">
 <meta property="og:locale" content="es_CL">
 <meta property="og:title" content="420 Restobar | Villa Cerro Castillo, Aysén">
-<meta property="og:description" content="Restobar en Villa Cerro Castillo: hamburguesas, pizzas, coctelería de autor. Carta y reservas.">
+<meta property="og:description" content="Restobar en Villa Cerro Castillo: hamburguesas, pizzas, coctelería. Carta y reservas.">
 <meta property="og:url" content="https://420-restobar.vercel.app/">
 <meta property="og:image" content="https://420-restobar.vercel.app/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -44,10 +44,12 @@
 <body>
 <header>
  <div class="wrap bar">
-  <a class="brand" href="#inicio" aria-label="420 Restobar"><img src="assets/img/logo.webp" alt="420 Restobar" width="180" height="294"></a>
-  <nav id="menu"><a href="#carta" data-t="nav_menu"></a><a href="nosotros.html" data-t="nav_about"></a><a href="#novedades" data-t="nav_news"></a><a href="#resenas" data-t="nav_reviews"></a><a href="#visita" data-t="nav_visit"></a><a class="navx" data-map target="_blank" rel="noopener" data-t="nav_map"></a><a class="navx" href="https://www.instagram.com/420restobar/" target="_blank" rel="noopener">Instagram</a></nav>
+  <a class="brand" href="#inicio" aria-label="420 Restobar"><img src="assets/img/logo-oficial.webp" alt="420 Restobar" width="180" height="294"></a>
+  <nav id="menu"><a href="#carta" data-t="nav_menu"></a><a href="nosotros.html" data-t="nav_about"></a><a href="#novedades" data-t="nav_news"></a><a href="#resenas" data-t="nav_reviews"></a><a href="#horarios" data-t="nav_hours"></a><a href="#ubicacion" data-t="nav_place"></a><button class="navx" type="button" data-event data-t="ev_btn"></button><a class="navx" data-map target="_blank" rel="noopener" data-t="nav_map"></a><a class="navx" href="https://www.instagram.com/420restobar/" target="_blank" rel="noopener">Instagram</a></nav>
   <div class="langs"><button type="button" class="langbtn" aria-expanded="false"><span class="langcur">ES</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button><ul class="langlist" hidden><li><button type="button" data-lang="0" lang="es">Español</button></li><li><button type="button" data-lang="1" lang="en">English</button></li><li><button type="button" data-lang="2" lang="pt">Português</button></li><li><button type="button" data-lang="3" lang="fr">Français</button></li><li><button type="button" data-lang="4" lang="de">Deutsch</button></li></ul></div>
   <button class="btn" data-book data-t="book"></button>
+  <button class="btn ghost evbtn" type="button" data-event data-t="ev_btn"></button>
+  <a class="igico" href="https://www.instagram.com/420restobar/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1"/></svg></a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
  </div>
 </header>
@@ -57,9 +59,8 @@
  <div class="wrap">
   <h1 data-t="h1"></h1>
   <div class="hrow">
-  <img class="pill" src="assets/img/logo-420-hueco.webp" alt="" width="180" height="294">
+  <img class="pill" src="assets/img/logo-oficial.webp" alt="" width="180" height="294">
   <div class="hinfo">
-   <p class="claim" data-t="claim"></p>
    <p class="where" data-t="where"></p>
    <p class="today"><span class="dot" id="dot"></span><span id="today"></span></p>
    <div class="cta"><button class="btn" data-book data-t="book_table"></button><a class="btn ghost" href="#carta" data-t="see_menu"></a></div>
@@ -71,6 +72,15 @@
   <path fill="none" stroke="#d29a24" stroke-width="7" stroke-linejoin="round" vector-effect="non-scaling-stroke" d="M0 160L140.9 160L159.1 158L169.6 144.4L174.8 150L185.2 143.6L194.1 148.8L208.7 138.4L213.9 138.8L217.6 142.8L227 139.6L235.8 140.8L242.6 144.8L255.7 148.8L276.5 156L288.5 162L302.6 156L339.1 142.8L373 130.8L399.1 122L420 120.4L435.7 121.2L456.5 128L469.6 134.8L512.9 129.2L551.5 114.8L582.8 108.8L617.2 98L643.3 92L666.3 89.6L687.1 90.8L714.8 94.4L756.5 98L795.7 104.8L824.3 108L850.4 114.8L881.7 128L913 142.4L944.3 156L965.2 160L1200 160"/>
  </svg>
 </div>
+
+<section class="block rust local" id="local">
+ <div class="wrap">
+  <p class="kicker" data-t="local_sub"></p>
+  <h2 data-t="local_title"></h2>
+  <div class="trio" id="trio"></div>
+  <img class="petbadge" src="assets/img/pet-patte.svg" alt="Pet friendly" width="170" height="170" loading="lazy">
+ </div>
+</section>
 
 <section class="block" id="carta">
  <div class="wrap">
@@ -85,6 +95,14 @@
    <div class="rail" id="rail" role="tablist"></div>
   </div>
   <div id="panel" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="block cream friends" id="amigos">
+ <div class="wrap">
+  <h2 data-t="friends_title"></h2>
+  <p class="sub" data-t="friends_sub"></p>
+  <div class="trio" id="friends"></div>
  </div>
 </section>
 
@@ -104,23 +122,27 @@
  </div>
 </section>
 
-<section class="block" id="visita">
+<section class="block" id="horarios">
  <div class="wrap">
-  <h2 data-t="visit_title"></h2>
-  <div class="visit">
-   <div>
-    <ul class="hours" id="hours"></ul>
-    <p class="notice" data-t="closure"></p>
-   </div>
-   <div class="info">
-    <h3 data-t="how"></h3>
-    <p data-t="where"></p>
-    <div class="cta">
-     <a class="btn" id="map" data-map target="_blank" rel="noopener" data-t="map"></a>
-     <a class="btn ghost" href="https://www.instagram.com/420restobar/" target="_blank" rel="noopener">Instagram</a>
-    </div>
-   </div>
-  </div>
+  <h2 data-t="nav_hours"></h2>
+  <ul class="hours two" id="hours"></ul>
+  <p class="notice" data-t="closure"></p>
+ </div>
+</section>
+
+<section class="block" id="ubicacion">
+ <div class="wrap">
+  <h2 data-t="nav_place"></h2>
+  <p class="sub" data-t="where"></p>
+  <div class="cta"><a class="btn" id="map" data-map target="_blank" rel="noopener" data-t="map"></a></div>
+ </div>
+</section>
+
+<section class="block pine contact" id="contacto">
+ <div class="wrap">
+  <h2 data-t="contact_title"></h2>
+  <div class="cgrid" id="contactbox"></div>
+  <img class="petbadge" src="assets/img/pet-chien-chat.svg" alt="Pet friendly" width="170" height="170" loading="lazy">
  </div>
 </section>
 </main>
