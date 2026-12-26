@@ -1,6 +1,6 @@
 /* ---------- Ajustes del restaurante (fase 2: editables en el panel) ---------- */
 const CONFIG = {
-  whatsapp: '',    // número con código de país, sin "+" ni espacios
+  whatsapp: '56982650104',  // número con código de país, sin "+" ni espacios
   toteatUrl: '',   // enlace público de reservas de Toteat, si existe
   heroPhoto: '/assets/img/hero-cerro-castillo.webp',   // foto de fondo de la portada
   openDays: [0,1,2,3,4,5,6],  // 0 = domingo. Abierto todos los días.
@@ -14,16 +14,17 @@ const CONFIG = {
     name: '',              // razón social
     rut: '',
     address: '',
-    email: ''              // canal para ejercer los derechos sobre datos
+    email: '420Restobar.cc@gmail.com'   // canal para ejercer los derechos sobre datos
   }
 };
 // Contacto (por completar)
-CONFIG.email = '';
-CONFIG.phone = '';
+CONFIG.email = '420Restobar.cc@gmail.com';
+CONFIG.phone = '+56 9 8265 0104';
 CONFIG.instagram = 'https://www.instagram.com/420restobar/';
-// Horarios por día (0 = domingo), por confirmar: {1:'18:00 - 23:00'}
-CONFIG.hoursLocal = Object.fromEntries(CONFIG.openDays.map(d => [d, '09:00 – 00:00']));  // 9 a medianoche, todos los días
-CONFIG.hoursKitchen = {};
+// Horarios por día (0 = domingo): lunes a sábado y domingo
+const byDay = (semana, domingo) => Object.fromEntries(CONFIG.openDays.map(d => [d, d === 0 ? domingo : semana]));
+CONFIG.hoursLocal = byDay('13:30 – 23:30', '13:30 – 20:30');
+CONFIG.hoursKitchen = byDay('22:30', '20:00');   // hora de cierre de la cocina
 
 /* El local: tres fotos (URL por completar) */
 const LOCAL = [

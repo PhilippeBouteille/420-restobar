@@ -79,7 +79,7 @@ function renderHours(){
   $('#hours').innerHTML = `<li class="head"><span></span><span>${t('h_local')}</span><span>${t('h_kitchen')}</span></li>`
     + [1,2,3,4,5,6,0].map(d => `<li class="${d === now ? 'now' : ''}"><span>${t('days')[d]}</span><span>${h(CONFIG.hoursLocal, d)}</span><span>${h(CONFIG.hoursKitchen, d)}</span></li>`).join('');
   const on = CONFIG.openDays.includes(now);
-  $('#today').textContent = t(on ? 'today_open' : 'today_closed');
+  $('#today').textContent = on ? t('today_open').replace('{a}', CONFIG.hoursLocal[now].split(' – ')[0]).replace('{b}', CONFIG.hoursLocal[now].split(' – ')[1]) : t('today_closed');
   $('#dot').classList.toggle('on', on);
 }
 const piece = (url, name) => `<div class="torn">${url ? `<img src="${url}" alt="${esc(name)}">` : ico('citrus') + `<em>${t('photo')}</em>`}</div>`;
@@ -88,7 +88,7 @@ function renderHome(){
   $('#friends').innerHTML = FRIENDS.map(x => `<figure>${piece(x.photo, tx(x.name))}<figcaption><h3>${tx(x.name)}</h3><p>${tx(x.text)}</p></figcaption></figure>`).join('');
   const row = (k, v) => `<div><b>${t(k)}</b>${v}</div>`;
   $('#contactbox').innerHTML = row('email', CONFIG.email ? `<a href="mailto:${CONFIG.email}">${esc(CONFIG.email)}</a>` : t('tbc'))
-    + row('phone', CONFIG.phone ? `<a href="tel:${CONFIG.phone}">${esc(CONFIG.phone)}</a>` : t('tbc'))
+    + row('phone', CONFIG.phone ? `<a href="tel:${CONFIG.phone.replace(/ /g,'')}">${esc(CONFIG.phone)}</a>` : t('tbc'))
     + `<div><b>Instagram</b><a href="${CONFIG.instagram}" target="_blank" rel="noopener">@420restobar</a></div>`;
 }
 function openEvent(){
@@ -165,11 +165,10 @@ function openBooking(){
   const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
   const d = new Date(); let guard = 0;
   while (!CONFIG.openDays.includes(d.getDay()) && guard++ < 7) d.setDate(d.getDate()+1);
-  const times = []; for (let h = 12; h <= 22; h++) times.push(`${h}:00`, `${h}:30`);
   openModal(`<div class="mbody" style="padding-top:34px"><h3>${t('r_title')}</h3>
    <form class="form" id="bform">
     <label>${t('r_date')}<input type="date" name="d" value="${iso(d)}" min="${iso(new Date())}" required></label>
-    <label>${t('r_time')}<select name="t">${times.map(h => `<option${h === '20:00' ? ' selected' : ''}>${h}</option>`).join('')}</select></label>
+    <label>${t('r_time')}<select name="t"></select></label>
     <label>${t('r_people')}<input type="number" name="p" min="1" max="30" value="2" required></label>
     <label>${t('r_name')}<input name="n" autocomplete="name"></label>
     <label class="full">${t('r_note')}<input name="c"></label>
@@ -183,7 +182,18 @@ function openBooking(){
   $('#bform').addEventListener('submit', e => e.preventDefault());
   updateBooking();
 }
+// Horas reservables: desde la apertura hasta 30 minutos antes del cierre de la cocina
+function fillTimes(){
+  const f = $('#bform'), day = new Date((f.d.value || '') + 'T12:00').getDay(), open = CONFIG.hoursLocal[day], close = CONFIG.hoursKitchen[day];
+  if (!open || !close || f.t.dataset.day === String(day)) return;
+  const [from, to] = [open.split(' – ')[0], close].map(x => { const [h, m] = x.split(':'); return h*60 + +m; });
+  const times = []; for (let m = from; m <= to - 30; m += 30) times.push(`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`);
+  const keep = times.includes(f.t.value) ? f.t.value : times.includes('20:00') ? '20:00' : times[times.length-1];
+  f.t.innerHTML = times.map(h => `<option${h === keep ? ' selected' : ''}>${h}</option>`).join('');
+  f.t.dataset.day = day;
+}
 function updateBooking(){
+  fillTimes();
   const v = Object.fromEntries(new FormData($('#bform')));
   const day = v.d ? new Date(v.d+'T12:00') : null;
   const bad = !day || !CONFIG.openDays.includes(day.getDay());
