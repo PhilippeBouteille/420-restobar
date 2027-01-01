@@ -116,7 +116,8 @@ function renderAbout(){
   const pic = url => `<div class="photo">${url ? `<img src="${url}" alt="">` : ico('citrus') + `<em>${t('photo')}</em>`}</div>`;
   const story = b => `<article class="story">${pic(b.photo)}<div><h2>${tx(b.title)}</h2>${(tx(b.text) || t('text_soon')).split('\n\n').map(p => `<p>${p}</p>`).join('')}</div></article>`;
   const [first, ...more] = NOSOTROS.blocks;
-  $('#about').innerHTML = story(first);
+  // histoire : titre sur toute la largeur, puis photo et texte de même hauteur
+  $('#about').innerHTML = story(first).replace(/(<article class="story">)([\s\S]*?)(<h2>[\s\S]*?<\/h2>)/, '$1$3$2');
   $('#about-more').innerHTML = more.map(story).join('');
   $('#gallery').innerHTML = NOSOTROS.gallery.map(pic).join('');
 }
