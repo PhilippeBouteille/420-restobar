@@ -313,3 +313,8 @@ nav button.navx{cursor:pointer;background:none;border:0;text-align:left}
 @media (min-width:901px){.petrow p{font-size:2.3rem}}
 .rgrid>.rcard:only-child{grid-column:1/-1;width:100%;max-width:560px;justify-self:center}
 @media (max-width:480px){#about .story h2{font-size:7.4vw;hyphens:manual}}
+
+/* Textos siempre justificados (pedido de Philippe) */
+p,dd,blockquote,.notice,.legal li{text-align:justify;hyphens:auto;hyphenate-limit-chars:6 3 3}
+.local p,#amigos p{text-align-last:center}
+.petrow p,.kicker{text-align:center;hyphens:manual}
