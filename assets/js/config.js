@@ -41,7 +41,7 @@ const FRIENDS = [
  {photo:'', name:['Agrupación','Association','Associação','Association','Verein'], text:['Descuento para sus integrantes.','Discount for members.','Desconto para os integrantes.','Remise pour les membres.','Rabatt für Mitglieder.']},
  {photo:'', name:['Deportista local','Local athlete','Atleta local','Sportif local','Lokaler Sportler'], text:['A quién apoyamos y en qué.','Who we support and in what.','Quem apoiamos e em quê.','Qui nous soutenons et pour quoi.','Wen wir unterstützen und wobei.']}
 ];
-CONFIG.heroPhoto = '/assets/img/fotos/vista-valle.webp';
+CONFIG.heroPhoto = '/assets/img/fotos/hero-ventana.webp';
 const PHOTOS = {
  'Margarita|15200':'assets/img/fotos/pizza-margarita.webp',
  'Champiñón|5500':'assets/img/fotos/papas-champinon.webp'

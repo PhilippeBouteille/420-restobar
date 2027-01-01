@@ -118,7 +118,9 @@ function renderAbout(){
   const [first, ...more] = NOSOTROS.blocks;
   // histoire : titre sur toute la largeur, puis photo et texte de même hauteur
   $('#about').innerHTML = story(first).replace(/(<article class="story">)([\s\S]*?)(<h2>[\s\S]*?<\/h2>)/, '$1$3$2');
-  $('#about-more').innerHTML = more.map(story).join('');
+  $('#about-more').innerHTML = more.map(b => b.photos
+    ? `<article class="place"><h2>${tx(b.title)}</h2><p>${tx(b.text) || t('text_soon')}</p><div class="gallery">${b.photos.map(pic).join('')}</div></article>`
+    : story(b)).join('');
   $('#gallery').innerHTML = NOSOTROS.gallery.map(pic).join('');
 }
 function renderLegal(box){

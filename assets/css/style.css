@@ -225,6 +225,11 @@ dialog .photo{aspect-ratio:16/10;background-color:var(--pine);color:var(--cream)
 .story .photo,.gallery .photo{border-radius:22px;background-color:var(--pine);color:var(--cream)}
 .story .photo img,.gallery .photo img{width:100%;height:100%;object-fit:cover}
 .story p{margin-top:12px}
+.place{margin-top:56px}
+.place p{margin-top:12px}
+.place .gallery{grid-template-columns:repeat(3,1fr);margin-top:24px}
+.place .photo{border-radius:22px;aspect-ratio:16/9}
+@media (max-width:900px){.place .gallery{grid-template-columns:1fr;gap:10px}}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;margin-top:26px}
 @media (max-width:900px){#about .story{grid-template-columns:1fr;gap:16px}#about .story h2+.photo{aspect-ratio:16/9;height:auto}#gallery{grid-template-columns:1fr 1fr;gap:10px}}
 @media (max-width:700px){.story{grid-template-columns:1fr;gap:16px}.story:nth-child(even) .photo{order:0}}

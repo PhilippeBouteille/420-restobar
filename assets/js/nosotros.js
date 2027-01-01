@@ -10,7 +10,14 @@ const NOSOTROS = {
         "Wir sind Richi und Lore, die Gründer des 420 Restobar. 2020 sind wir nach Villa Cerro Castillo gezogen, wo wir unsere Familie gegründet haben. Richi, Bergführer aus Coyhaique, kannte die Gegend bereits gut. Lore hat sich schnell in ihre Natur verliebt.\n\nUnsere Leidenschaft für die Berge und das Leben draußen brachte uns auf die Idee eines Ortes, an dem man sich nach dem Klettern, einer Bergtour oder dem Skifahren trifft. Wo man gut isst, gute Musik hört, Freunde trifft und neue Leute kennenlernt.\n\nSo entstand das 420, an einem natürlichen Aussichtspunkt 420 Meter über dem Meeresspiegel. Wir haben es nach und nach gebaut, in ökologischer Bauweise mit Strohballen, lokalem Lehm und wiederverwendeten Materialien, dank der Arbeit von Freunden und Menschen, die hier leben.\n\nWir sind eine Bergbar mit patagonischer Identität, ein Ort, um gemeinsam Zeit zu verbringen, Verbindungen zu stärken und ein Treffpunkt für die Outdoor-Gemeinschaft der Region Aysén zu sein."
       ], photo:'/assets/img/fotos/nosotros-richi-lore.webp' },
     { title:['El equipo','The team','A equipe','L’équipe','Das Team'],              text:['','','','',''], photo:'' },
-    { title:['El lugar','The place','O lugar','Le lieu','Der Ort'],               text:['','','','',''], photo:'' }
+    { title:['El lugar','The place','O lugar','Le lieu','Der Ort'],               text:['','','','',''], photo:'', photos: [
+      '/assets/img/fotos/lugar-vista-valle.webp',
+      '/assets/img/fotos/lugar-vista-cerro.webp',
+      '/assets/img/fotos/lugar-vista-rio.webp',
+      '/assets/img/fotos/lugar-salon.webp',
+      '/assets/img/fotos/lugar-mural.webp',
+      '/assets/img/fotos/lugar-sala-mural.webp'
+    ] }
   ],
   gallery: [
     '/assets/img/fotos/nosotros-bioconstruccion.webp',
