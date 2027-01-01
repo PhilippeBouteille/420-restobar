@@ -114,7 +114,10 @@ function openEvent(){
 }
 function renderAbout(){
   const pic = url => `<div class="photo">${url ? `<img src="${url}" alt="">` : ico('citrus') + `<em>${t('photo')}</em>`}</div>`;
-  $('#about').innerHTML = NOSOTROS.blocks.map(b => `<article class="story">${pic(b.photo)}<div><h2>${tx(b.title)}</h2><p>${tx(b.text) || t('text_soon')}</p></div></article>`).join('');
+  const story = b => `<article class="story">${pic(b.photo)}<div><h2>${tx(b.title)}</h2>${(tx(b.text) || t('text_soon')).split('\n\n').map(p => `<p>${p}</p>`).join('')}</div></article>`;
+  const [first, ...more] = NOSOTROS.blocks;
+  $('#about').innerHTML = story(first);
+  $('#about-more').innerHTML = more.map(story).join('');
   $('#gallery').innerHTML = NOSOTROS.gallery.map(pic).join('');
 }
 function renderLegal(box){
