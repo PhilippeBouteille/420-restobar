@@ -12,10 +12,10 @@ const NOSOTROS = {
     { title:['El equipo','The team','A equipe','L’équipe','Das Team'],              text:['','','','',''], photo:'' },
     { title:['El lugar','The place','O lugar','Le lieu','Der Ort'],               text:['','','','',''], photo:'', photos: [
       '/assets/img/fotos/lugar-vista-valle.webp',
-      '/assets/img/fotos/lugar-vista-cerro.webp',
-      '/assets/img/fotos/lugar-vista-rio.webp',
       '/assets/img/fotos/lugar-salon.webp',
+      '/assets/img/fotos/lugar-vista-cerro.webp',
       '/assets/img/fotos/lugar-mural.webp',
+      '/assets/img/fotos/lugar-vista-rio.webp',
       '/assets/img/fotos/lugar-sala-mural.webp'
     ] }
   ],
